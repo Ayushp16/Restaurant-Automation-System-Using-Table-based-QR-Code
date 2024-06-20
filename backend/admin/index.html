@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Admin Panel - Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>🍽️ Admin Panel</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <span>📊 Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="orders">
+                <span>📋 Orders</span>
+            </a>
+            <a href="#" class="nav-item" data-section="menu">
+                <span>🍽️ Menu Management</span>
+            </a>
+            <a href="#" class="nav-item" data-section="tables">
+                <span>🪑 Tables</span>
+            </a>
+            <a href="#" class="nav-item" data-section="settings">
+                <span>⚙️ Settings</span>
+            </a>
+            <a href="#" class="nav-item logout-btn" id="logoutBtn">
+                <span>🚪 Logout</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <h1 id="pageTitle">Dashboard</h1>
+            <div class="user-info">
+                <span id="userName">Admin</span>
+                <span class="badge" id="userRole">Admin</span>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="section active">
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalOrders">0</div>
+                            <div class="stat-label">Total Orders Today</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalRevenue">₹0</div>
+                            <div class="stat-label">Total Revenue</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="pendingOrders">0</div>
+                            <div class="stat-label">Pending Orders</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🪑</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="availableTables">0</div>
+                            <div class="stat-label">Available Tables</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="section-card">
+                    <h2>Recent Orders</h2>
+                    <div id="recentOrdersContainer" class="orders-list">
+                        <p class="loading">Loading orders...</p>
+                    </div>
+                </div>
+
+                <!-- Table Status -->
+                <div class="section-card">
+                    <h2>Table Status</h2>
+                    <div id="tableStatusContainer" class="table-status-grid">
+                        <p class="loading">Loading table status...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders-section" class="section">
+                <div class="section-header">
+                    <h2>Order Management</h2>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-status="">All Orders</button>
+                        <button class="filter-btn" data-status="pending">Pending</button>
+                        <button class="filter-btn" data-status="preparing">Preparing</button>
+                        <button class="filter-btn" data-status="served">Served</button>
+                        <button class="filter-btn" data-status="completed">Completed</button>
+                    </div>
+                </div>
+                <div id="ordersContainer" class="orders-table-container">
+                    <p class="loading">Loading orders...</p>
+                </div>
+            </section>
+
+            <!-- Menu Management Section -->
+            <section id="menu-section" class="section">
+                <div class="section-header">
+                    <h2>Menu Management</h2>
+                    <button class="btn btn-primary" id="addItemBtn">+ Add New Item</button>
+                </div>
+                <div id="menuContainer" class="menu-list">
+                    <p class="loading">Loading menu...</p>
+                </div>
+            </section>
+
+            <!-- Tables Section -->
+            <section id="tables-section" class="section">
+                <div class="section-header">
+                    <h2>Table Management</h2>
+                    <button class="btn btn-primary" id="generateQRBtn">🔄 Generate QR Codes</button>
+                </div>
+                <div id="tablesContainer" class="tables-grid">
+                    <p class="loading">Loading tables...</p>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="section">
+                <div class="section-header">
+                    <h2>Settings</h2>
+                </div>
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label>Restaurant Name</label>
+                        <input type="text" id="restaurantName" placeholder="Enter restaurant name">
+                    </div>
+                    <div class="form-group">
+                        <label>Restaurant Email</label>
+                        <input type="email" id="restaurantEmail" placeholder="Enter email">
+                    </div>
+                    <div class="form-group">
+                        <label>Restaurant Phone</label>
+                        <input type="tel" id="restaurantPhone" placeholder="Enter phone number">
+                    </div>
+                    <div class="form-group">
+                        <label>Tax Percentage (%)</label>
+                        <input type="number" id="taxPercentage" placeholder="Enter tax percentage" min="0" max="100">
+                    </div>
+                    <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div class="modal" id="orderDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Details</h2>
+                <button class="close-btn" id="closeOrderModal">&times;</button>
+            </div>
+            <div id="orderDetailContent" class="order-detail-content">
+                <!-- Order details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div class="modal" id="qrModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Table QR Codes</h2>
+                <button class="close-btn" id="closeQRModal">&times;</button>
+            </div>
+            <div id="qrContent" class="qr-grid">
+                <!-- QR codes will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
